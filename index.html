@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<br>
+    <h2>Socket.IO Chat</h2>
+    <label for="username">Enter your name:</label>
+    <input id="username" type="text", placeholder="e.g.Client."/>"
+    <br></br>
+
+
+    <label for="messageInput">Message:</label>
+    <input id = "messageInput" type="text" placeholder="Type a message.."/><br><br>
+    <button  id="sendBtn">Send</button>
+    <div id="chatBox"></div>
+    <!--Load socket.io client-->
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket=io();
+
+        const chatBox =document.getElementById("chatBox");
+        const input = document.getElementById("messageInput");
+        const usernameInput = document.getElementById("username");
+        const sendBtn = document.getElementById("sendBtn");
+
+        function appendMessage(text){
+            const p = document.createElement('p');
+            p.textContent = text;
+            chatBox.appendChild(p);
+        }
+
+        sendBtn.addEventListener('click',()=>{
+            const un = usernameInput.value || 'Anonymous';
+            const text = un + ':' + input.value;
+            console.log(text);
+            if(input.value.trim() !== ""){
+                socket.emit('chat message',text);
+                input.value =";"
+            }
+        });
+        input.addEventListener('keydown',(e)=>{
+            if(e.key == 'Enter'){
+                sendBtn.click();
+            }
+        });
+        
+        socket.on("chat message",(msg)=>{
+            appendMessage(msg);
+        });
+    </script>
+</body>
+</html>
+
