@@ -1,8 +1,17 @@
 {
+  "name": "simple_message_app",
+  "version": "1.0.0",
+  "description": "A realtime chat application built with Node.js, Express, and Socket.IO",
+  "main": "socket.js",
+  "scripts": {
+    "start": "node socket.js"
+  },
+  "author": "Caesar Andre Rapose <caesar.a.rapose@gmail.com>",
+  "license": "UNLICENSED",
+  "private": true,
   "dependencies": {
     "express": "^5.1.0",
     "socket.io": "^4.8.1",
     "ws": "^8.18.3"
   }
 }
-
